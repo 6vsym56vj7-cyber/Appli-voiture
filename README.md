@@ -12,6 +12,8 @@ Une appli dans l'esprit de Strava, mais pour la route, à La Rochelle : tronçon
 
 ## Tronçon GPS (`docs/`)
 
+En ligne : **https://6vsym56vj7-cyber.github.io/Appli-voiture/**
+
 1. Choisissez un tronçon puis appuyez sur **START**.
 2. Rendez-vous à la ligne de départ **A**. Le chrono démarre tout seul quand vous la franchissez.
 3. Le chrono s'arrête tout seul quand vous franchissez la ligne d'arrivée **B**, après avoir suivi au moins 85 % du tronçon.

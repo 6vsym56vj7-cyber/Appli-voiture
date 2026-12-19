@@ -7,7 +7,7 @@ L'utilisateur écrit en français : répondre et écrire l'interface en françai
   - db de l'artifact : `efforts/{uid}` = `{best:{"segId|cat":{t,at,ts,n,last}}, veh}` ; `social/{uid}` = `{add,ign,likes,kudos}` ; `routes/{uid}` = `{list:[…]}`.
   - Vues (hash) : carte, parcours, classements, fil, amis, profil.
   - Dans claude.ai la géolocalisation est bloquée : c'est pour ça que `docs/` existe.
-- `docs/` : PWA Tronçon GPS (index.html, gps.js, sw.js, manifest, icons, map.json). Départ et arrivée par franchissement de lignes (portes de ±25 m perpendiculaires au tronçon), arrivée validée si ≥85 % des points de passage ont été vus. Historique en localStorage (`tg.hist`), records `tg.best.<id>|<cat>`. Export GPX importable dans Tronçon. `?demo` simule une course.
+- `docs/` : PWA Tronçon GPS, servie par GitHub Pages (main, /docs) sur https://6vsym56vj7-cyber.github.io/Appli-voiture/ ; tout push sur main la met à jour. (index.html, gps.js, sw.js, manifest, icons, map.json). Départ et arrivée par franchissement de lignes (portes de ±25 m perpendiculaires au tronçon), arrivée validée si ≥85 % des points de passage ont été vus. Historique en localStorage (`tg.hist`), records `tg.best.<id>|<cat>`. Export GPX importable dans Tronçon. `?demo` simule une course.
 - `tools/` : ov.py (téléchargement Overture, release 2026-12-16.0, S3 anonyme us-west-2) et build.py (écrit map.json).
 
 ## map.json
