@@ -411,11 +411,12 @@ function pickSheet(){
  <div><b class="muted" style="font-size:14px">Tronçons</b>${T.filter(f).map(item).join("")||'<p class="empty">Aucun.</p>'}</div>
  <div><b class="muted" style="font-size:14px">Parcours populaires</b>${R.filter(f).slice(0,12).map(item).join("")||'<p class="empty">Aucun.</p>'}</div>`;
 }
+const GPS_URL="https://6vsym56vj7-cyber.github.io/Appli-voiture/";
 function runSheet(){
  const r=st.run,s=SEG(r.id),L=legal(s,r.cat);
  const head=`<div class="h"><div style="flex:1"><span class="tag">${RB[s.id]?"Parcours":"Tronçon"}</span><h3 style="margin-top:4px">${esc(s.n)}</h3><div class="muted" style="font-size:14px">${km(s)} km · limitations ${limTxt(s)} km/h</div></div>${r.phase!=="running"?`<button class="x" data-rquit aria-label="Quitter">×</button>`:""}</div>`;
  if(r.phase==="ready")return head+`<div class="fields"><label for="rcat">Véhicule<select class="f" id="rcat">${CATS.map(x=>`<option value="${x.id}"${x.id===r.cat?" selected":""}>${x.n}</option>`).join("")}</select></label><div class="muted" style="font-size:14px">Temps légal<br><b style="font-size:22px;color:var(--ink)">${fmt(L)}</b></div></div>
-  <div class="gowrap"><button class="go" data-rgo>Start</button></div><p class="rule" style="text-align:center">Au point <b>A</b>, le passager appuie sur Start. À l’arrivée au point <b>B</b>, il appuie sur Arrivée.</p>`;
+  <div class="gowrap"><button class="go" data-rgo>Start</button></div><p class="rule" style="text-align:center">Au point <b>A</b>, le passager appuie sur Start. À l’arrivée au point <b>B</b>, il appuie sur Arrivée.</p>${RB[s.id]?"":`<a class="gpslink" href="${GPS_URL}?t=${encodeURIComponent(s.id)}" target="_blank" rel="noopener">📍 Chrono automatique avec le GPS du téléphone</a>`}`;
  if(r.phase==="running")return head+`<div class="clock" id="runclock">${fmt((Date.now()-r.t0)/1000)}</div>
   <div class="kpis" style="text-align:center"><div><b>${fmt(L)}</b><span>Temps légal</span></div><div><b>${n1(kmhv(s.m,L))}</b><span>km/h moyenne légale max</span></div></div>
   <div class="gowrap"><button class="go stop" data-rstop>Arrivée</button></div><button class="btn alt sm" data-rcancel style="justify-self:center">Annuler la course</button>`;
